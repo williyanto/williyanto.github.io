@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Williyanto Adi — Cable Engineering Tools, Web Apps & Android Utilities</title>
+  <meta name="description" content="Portofolio resmi Williyanto Adi: 36+ aplikasi web teknik kabel & produktivitas tanpa backend, serta aplikasi Android Bersih.In & Servis.In." />
+  <meta property="og:title" content="Williyanto Adi — Engineering Tools & Utilities" />
+  <meta property="og:description" content="Cable Metrics & Multi-Utility Web Suite (36+ Apps), Bersih.In, dan Servis.In." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://williyanto.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #34d399;
+      --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(900px 480px at 15% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(800px 420px at 85% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 48px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 28px -8px rgba(14, 165, 233, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px rgba(14, 165, 233, 0.65);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px auto 64px;
+      max-width: 720px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section */
+    section { padding: 28px 0 56px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .tag.web { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .tag.android { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-link {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      transition: background 0.2s ease;
+    }
+
+    .card-link:hover { background: rgba(56, 189, 248, 0.22); }
+
+    .card-link.subtle {
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+    }
+
+    .card-link.subtle:hover { background: rgba(148, 163, 184, 0.2); }
+
+    /* Focus Areas */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .focus-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .focus-item h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .focus-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; }
+      .hero { padding: 54px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">W</span>
+        <span>Williyanto Adi</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Proyek</a>
+        <a href="#focus">Keahlian</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span class="dot"></span>
+        <span>Electrical &amp; Cable Engineering Tools · Web &amp; Android</span>
+      </div>
+      <h1>
+        Membangun <span class="gradient-text">Alat Teknik &amp; Utilitas</span><br />
+        yang Cepat, Ringan, dan Siap Pakai
+      </h1>
+      <p>
+        Saya <strong>Williyanto Adi</strong> — mengembangkan 36+ aplikasi web <em>zero-backend</em> untuk
+        teknik kabel &amp; pengujian lab, produktivitas harian, edukasi anak, serta aplikasi Android praktis.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://williyanto.github.io/production/" target="_blank" rel="noopener">
+          ⚡ Buka Live Web Hub (36+ Apps)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/williyanto" target="_blank" rel="noopener">
+          🐙 Lihat Profil GitHub
+        </a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num">36+</div>
+          <div class="stat-label">Aplikasi Web Aktif</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Rilis Aplikasi Android</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client-Side &amp; Offline-Ready</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Proyek Unggulan</h2>
+          <p>Aplikasi web dan Android yang aktif dikembangkan dan dapat langsung digunakan.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">⚡</div>
+              <span class="tag web">Web Suite</span>
+            </div>
+            <h3>Cable Metrics &amp; Multi-Utility Hub</h3>
+            <p>
+              Pusat 36+ aplikasi web tanpa backend: kalkulator hambatan konduktor multi-standar
+              (IEC 60228, ICEA, AS/NZS, SPLN), pengujian lab, visualizer kabel 2D, Money Lover, dan Dunia Ceria.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML5</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">JavaScript ES6+</span>
+              <span class="chip">localStorage</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="card-link" href="https://williyanto.github.io/production/" target="_blank" rel="noopener">🌐 Buka Live</a>
+            <a class="card-link subtle" href="https://github.com/williyanto/production" target="_blank" rel="noopener">📂 GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">🧹</div>
+              <span class="tag android">Android APK</span>
+            </div>
+            <h3>Bersih.In</h3>
+            <p>
+              Aplikasi Android pengingat &amp; pelacak kebersihan rumah dengan desain Soft Minimalist,
+              jadwal fleksibel, kalender bulanan, statistik rutin, serta backup otomatis.
+            </p>
+            <div class="chips">
+              <span class="chip">Android</span>
+              <span class="chip">Soft Minimalist</span>
+              <span class="chip">Productivity</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="card-link" href="https://github.com/williyanto/bersihin-releases/releases" target="_blank" rel="noopener">📱 Unduh APK</a>
+            <a class="card-link subtle" href="https://github.com/williyanto/bersihin-releases" target="_blank" rel="noopener">📂 GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">🔧</div>
+              <span class="tag android">Android APK</span>
+            </div>
+            <h3>Servis.In</h3>
+            <p>
+              Pelacak perawatan kendaraan pintar untuk memantau ganti oli, servis berkala, pengecekan
+              suku cadang, masa berlaku dokumen, hingga riwayat biaya perawatan.
+            </p>
+            <div class="chips">
+              <span class="chip">Android</span>
+              <span class="chip">Otomotif</span>
+              <span class="chip">Tracker</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="card-link" href="https://github.com/williyanto/Servis.In/releases" target="_blank" rel="noopener">📱 Unduh APK</a>
+            <a class="card-link subtle" href="https://github.com/williyanto/Servis.In" target="_blank" rel="noopener">📂 GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="section-head">
+        <div>
+          <h2>Fokus Pengembangan</h2>
+          <p>Kombinasi domain teknik kelistrikan &amp; pengembangan aplikasi praktis.</p>
+        </div>
+      </div>
+
+      <div class="focus-grid">
+        <div class="focus-item">
+          <h4>🔌 Teknik &amp; Pengujian Kabel</h4>
+          <p>Hambatan DC, koreksi suhu, kapasitas drum, berat gulungan, AC withstand, IR/Cap/SCR, dan uji bending.</p>
+        </div>
+        <div class="focus-item">
+          <h4>💰 Keuangan &amp; Produktivitas</h4>
+          <p>Money Lover, WorkFolio, Berkas.In, AssetPro (Barcode/QR), dan RoadTrip Budgeting berbasis penyimpanan lokal.</p>
+        </div>
+        <div class="focus-item">
+          <h4>🎮 Edukasi Anak Interaktif</h4>
+          <p>Dunia Ceria dengan 18+ mode belajar interaktif, panduan suara Web Speech API, dan 3 tingkat kesulitan.</p>
+        </div>
+        <div class="focus-item">
+          <h4>📱 Aplikasi Android Ringan</h4>
+          <p>Utilitas harian yang fokus pada kejelasan antarmuka, privasi data lokal, dan kemudahan pemakaian.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/williyanto" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://williyanto.github.io/production/" target="_blank" rel="noopener">Web Suite</a>
+        <a href="mailto:williyanto.adi@proton.me">Email</a>
+        <a href="https://www.instagram.com/williyanto.adi/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p>© 2026 Williyanto Adi · Indonesia (UTC+7)</p>
+    </div>
+  </footer>
+</body>
+</html>
